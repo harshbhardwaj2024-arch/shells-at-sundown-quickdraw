@@ -26,6 +26,8 @@
   let pageHidden = false;
   let interrupted = false;
   let audioBlocked = true;
+  let audioGesture = false;
+  let managedAudio = false;
   let audio;
   let audioResume;
   let cueRevision = 0;
@@ -149,6 +151,8 @@
 
   function activateAudio(event) {
     if (!event.isTrusted || interrupted) return;
+    audioGesture = true;
+    if (managedAudio) return;
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) return;
     try {
@@ -277,6 +281,7 @@
     audio = undefined;
     audioResume = undefined;
     audioBlocked = true;
+    managedAudio = false;
     blurred = false;
     pageHidden = false;
     interrupted = false;
@@ -290,6 +295,8 @@
     canvasDevicePixelRatio,
     isInterrupted: () => interrupted,
     isHostMuted: () => hostMuted,
+    hasAudioGesture: () => audioGesture,
+    useUnityAudio: () => { managedAudio = true; },
     interruptionRevision: () => interruptionRevision,
     cancellationRevision: () => cancellationRevision,
     safeAreaRevision: () => safeAreaRevision,
