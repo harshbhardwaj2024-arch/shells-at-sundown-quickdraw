@@ -123,9 +123,9 @@
         return;
       }
       const config = {
-        dataUrl: "Build/Manual-Fury-WebGL.data.unityweb",
-        frameworkUrl: "Build/Manual-Fury-WebGL.framework.js.unityweb",
-        codeUrl: "Build/Manual-Fury-WebGL.wasm.unityweb",
+        dataUrl: "Build/Fury-Polish-WebGL.data.unityweb",
+        frameworkUrl: "Build/Fury-Polish-WebGL.framework.js.unityweb",
+        codeUrl: "Build/Fury-Polish-WebGL.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Shells at Sundown",
@@ -146,7 +146,7 @@
         }
       };
       const loader = document.createElement("script");
-      loader.src = "Build/Manual-Fury-WebGL.loader.js";
+      loader.src = "Build/Fury-Polish-WebGL.loader.js";
       loader.onerror = () => fail("The game loader could not be downloaded. Check the connection and reload.");
       loader.onload = async () => {
         try {
